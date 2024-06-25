@@ -1,3 +1,12 @@
+CREATE DATABASE sample;
+
+
+
+
+
+
+
+
 -- This Transact-SQL script creates all tables that are used
 -- in the book "SQL Server 2016: A Beginner's guide".
 -- It loads also all data in the four existing tables.
