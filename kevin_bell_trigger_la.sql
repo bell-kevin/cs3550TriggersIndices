@@ -120,7 +120,18 @@ set budget = 186500
 where project_no = 'p3'
 
 
+/* 
 
+(1 row affected)
+
+(1 row affected)
+
+(1 row affected)
+
+(1 row affected)
+
+Completion time: 2024-06-25T15:44:30.0397163-06:00
+*/
 
 
 
@@ -172,7 +183,52 @@ where project_no = 'p2'
 
 
 
+/*
 
+(1 row affected)
+no modification of budget
+Msg 3609, Level 16, State 1, Line 44
+The transaction ended in the trigger. The batch has been aborted.
+
+Completion time: 2024-06-25T15:45:45.2813216-06:00
+
+
+
+
+
+
+
+  Certainly! Let's break down the DML trigger you've provided and explain its purpose:
+
+1. **Trigger Purpose**:
+   - The trigger named `total_budget` is designed to enforce a business rule related to budget modifications.
+   - It activates after an `UPDATE` operation on the `project` table.
+
+2. **Business Rule**:
+   - The trigger ensures that any budget modification does not increase the total sum of all budgets by more than 50%.
+   - For example, if the initial budgets for projects 'p1,' 'p2,' and 'p3' are $1000 each, the total initial budget is $3000.
+   - The trigger allows budget increases up to 50% of this total (i.e., up to $4500).
+
+3. **Implementation**:
+   - The trigger calculates the sum of budgets before and after the modification.
+   - If the new total budget exceeds 150% of the original total budget, the trigger rolls back the transaction (cancels the update).
+   - Otherwise, it allows the budget modification to proceed.
+
+4. **Testing**:
+   - You've provided an example where the budget for project 'p2' is updated to $1,000,000.
+   - Since this exceeds the allowed 50% increase (which would be $4500), the trigger rolls back the transaction.
+
+5. **Output**:
+   - The message "no modification of budget" indicates that the update was blocked due to the business rule.
+   - The error message "Msg 3609, Level 16, State 1, Line 44. The transaction ended in the trigger. The batch has been aborted." confirms the rollback.
+
+Remember that DML triggers are powerful tools for enforcing business rules and maintaining data integrity. If you have any further questions or need additional assistance, feel free to ask! 😊¹²
+
+Source: Conversation with Copilot, 6/25/2024
+(1) DML Triggers - SQL Server | Microsoft Learn. https://learn.microsoft.com/en-us/sql/relational-databases/triggers/dml-triggers?view=sql-server-ver16.
+(2) Create a DML Trigger in SQL Server - Database.Guide. https://database.guide/create-a-dml-trigger-in-sql-server/.
+(3) How to write triggers to enforce business rules? - Stack Overflow. https://stackoverflow.com/questions/56312792/how-to-write-triggers-to-enforce-business-rules.
+*/
 
 
 
@@ -245,3 +301,18 @@ update employee set emp_no = 4 where emp_no = 18316
 -- join deleted table with works_on table
 -- if count > 0 rollback
 -- else allow the transaction.
+
+/*
+
+(7 rows affected)
+
+(11 rows affected)
+Rollback Transaction. No rows modified.
+Msg 3609, Level 16, State 1, Line 36
+The transaction ended in the trigger. The batch has been aborted.
+no modificaiton or update on rows. rollback transaction.
+Msg 3609, Level 16, State 1, Line 62
+The transaction ended in the trigger. The batch has been aborted.
+
+Completion time: 2024-06-25T15:52:17.9311022-06:00
+*/
